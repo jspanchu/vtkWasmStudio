@@ -135,7 +135,7 @@ async function main() {
     repo.value = "kitware/vtk-wasm-sdk";
 
     const tag = document.getElementById("tag");
-    tag.value = "wasm32-v9.4.1-1059-g71e59d05f0-20250125";
+    tag.value = "9.7.20261204-284735634e";
 
     const config = document.getElementById("config");
     config.value = "Release";
@@ -229,7 +229,7 @@ async function main() {
                     method: 'DELETE'
                 });
                 if (!response.ok) {
-                    throw new Error(`Response status: ${response.status}`);
+                    console.error(`Failed to delete build artifacts: ${response.status}`);
                 }
             } else {
                 for (const line of result.error.split('\\n')) {

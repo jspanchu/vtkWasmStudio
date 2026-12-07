@@ -1,6 +1,6 @@
 # VTK WebAssembly Studio
 
-This project allows you to develop a minimal VTK application in a web browser.
+This project allows you to develop a minimal VTK C++ application in a web browser.
 The code from the browser is sent to a build server for compiling with VTK.wasm SDK.
 The server pulls a kitware/vtk-wasm-sdk docker image and builds the code. Finally, the
 build artifact is sent back to the client and displayed in a panel using an `iframe`.

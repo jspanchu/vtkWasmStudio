@@ -115,6 +115,7 @@ async def build_handler(request: web.Request):
         logs += run(image, mounts, [
             "emcmake",
             "cmake",
+            "-GNinja",
             # source directory
             "-S",
             target_dir.as_posix(),
@@ -122,7 +123,7 @@ async def build_handler(request: web.Request):
             "-B",
             build_dir.as_posix(),
             f"-DCMAKE_BUILD_TYPE={build_info.config}",
-            f"-DVTK_DIR=/VTK-install/{build_info.config}/lib/cmake/vtk",
+            f"-DVTK_DIR=/VTK-install/{build_info.config}/wasm32/lib/cmake/vtk",
         ])
     except docker.errors.ContainerError as e:
         logger.error(str(e))
